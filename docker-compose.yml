@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_ENV=${PINECONE_ENV}
+      - PINECONE_INDEX_NAME=${PINECONE_INDEX_NAME}
+    volumes:
+      - ./backend:/app
+      - ./referenceDocuments:/referenceDocuments
+      - /app/.venv
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      # Browser runs on host, use localhost not "backend"
+      - VITE_API_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      # Exclude node_modules (different OS binaries)
+      - /app/node_modules
+    depends_on:
+      backend:
+        condition: service_healthy
+
+networks:
+  default:
+    name: rag-assistant-network

@@ -259,11 +259,11 @@ npm run dev
 *Clean Material-UI chat interface ready for MS research queries*
 
 ### Successful Query with Citations
-![Successful Query](screenshots/02-successful-query.png)
+![Successful Query](screenshots/03-refusal-example.png)
 *Example: "What is MS?" - The system retrieves relevant chunks and provides a comprehensive answer with source citations including document name and page numbers*
 
 ### Refusal Mechanism
-![Refusal Example](screenshots/03-refusal-example.png)
+![Refusal Example](screenshots/02-successful-query.png)
 *Example: "Do you know about LLM's?" - The system correctly refuses to answer questions outside the MS research domain, demonstrating the two-layer filtering (threshold check + GPT content validation) with no citations displayed*
 
 ---
